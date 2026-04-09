@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>IELTS Lexicon Master • Advanced Vocabulary Workshop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, sans-serif;
+            background: linear-gradient(145deg, #f5f9ff 0%, #e6f0fa 100%);
+            color: #1a2c3e;
+            scroll-behavior: smooth;
+            padding-bottom: 100px;
+        }
+
+        .master-header {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 35, 55, 0.94);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 12px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            z-index: 1100;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            border-bottom: 2px solid #ffcd7e;
+        }
+        .master-header h3 i { color: #ffd966; margin-right: 12px; }
+        .master-header a {
+            background: #ffb347;
+            color: #1e2f3a;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .master-header a:hover { background: #ff9f1c; transform: scale(0.97); }
+
+        .icon-tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin: 30px 20px 20px;
+        }
+        .tab-icon {
+            background: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: 1px solid #cfe3f0;
+        }
+        .tab-icon i { font-size: 1.4rem; color: #2c7da0; }
+        .tab-icon.active {
+            background: #1f6392;
+            color: white;
+            border-color: #ffcd7e;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+        .tab-icon.active i { color: #ffeaac; }
+        .tab-icon:hover { transform: translateY(-3px); background: #eaf4fc; }
+
+        .exercise-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 10px 25px 40px;
+        }
+
+        .section-pane { display: none; animation: fade 0.25s ease; }
+        .section-pane.active-pane { display: block; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);} }
+
+        .sticky-wordbank {
+            position: sticky;
+            top: 85px;
+            background: #fff9e8;
+            border-radius: 48px;
+            padding: 18px 22px;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            z-index: 90;
+            border: 2px solid #ffcd94;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+        }
+        .drag-word {
+            background: #1f6392;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: grab;
+            display: inline-block;
+            transition: 0.1s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            user-select: none;
+        }
+        .drag-word:active { cursor: grabbing; }
+        .drag-word.disabled-word { display: none; }
+
+        .quiz-grid { display: flex; flex-direction: column; gap: 28px; }
+        .mcq-card, .cloze-item {
+            background: white;
+            border-radius: 32px;
+            padding: 20px 28px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            border-left: 8px solid #ffb347;
+        }
+        .question-text { font-size: 1.2rem; font-weight: 600; margin-bottom: 18px; }
+        .options { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
+        .opt-btn {
+            background: #f0f4fa;
+            padding: 8px 20px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #cbdde9;
+        }
+        .opt-btn.selected { background: #2c7da0; color: white; border-color: #2c7da0; }
+        .feedback-area {
+            background: #f8fafc;
+            border-radius: 24px;
+            padding: 12px 20px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+        .correct-feedback { border-left: 6px solid #2b9348; background: #e6f4ea; }
+        .wrong-feedback { border-left: 6px solid #e76f51; background: #ffe8e3; }
+
+        .match-row, .completion-sentence {
+            background: white;
+            border-radius: 24px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf2;
+        }
+        .def-text, .sentence-text { flex: 2; font-weight: 500; }
+        .drop-zone {
+            background: #f0f4f9;
+            border: 2px dashed #8bb3c7;
+            border-radius: 40px;
+            padding: 8px 20px;
+            min-width: 170px;
+            text-align: center;
+            transition: 0.1s;
+            font-weight: 500;
+        }
+        .drop-zone.correct-dropped { background: #c7e9d0; border: 2px solid #2b9348; color: #1f5436; }
+        .score-badge {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #1e4663;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 40px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .explain-mini { font-size: 0.8rem; color: #2c3e4e; margin-top: 8px; background: #fef9e6; padding: 6px 12px; border-radius: 20px; }
+        i.fa, i.far { margin-right: 6px; }
+        footer-space { height: 60px; }
+    </style>
+</head>
+<body>
+
+<div class="master-header">
+    <h3><i class="fas fa-brain"></i> IELTS LEXICON WORKSHOP • MASTER EDITION</h3>
+    <a href="https://www.facebook.com/nvtielts/" target="_blank"><i class="fab fa-facebook-f"></i> Nguyễn Văn Thắng</a>
+</div>
+
+<div class="icon-tab-bar" id="tabBar">
+    <div class="tab-icon" data-tab="mcqDef"><i class="fas fa-check-circle"></i> MCQ Def</div>
+    <div class="tab-icon" data-tab="mcqCloze"><i class="fas fa-pen-fancy"></i> MCQ Fill</div>
+    <div class="tab-icon" data-tab="matching"><i class="fas fa-puzzle-piece"></i> Matching</div>
+    <div class="tab-icon" data-tab="comp1"><i class="fas fa-box-open"></i> Comp 1</div>
+    <div class="tab-icon" data-tab="comp2"><i class="fas fa-box-open"></i> Comp 2</div>
+    <div class="tab-icon" data-tab="comp3"><i class="fas fa-box-open"></i> Comp 3</div>
+    <div class="tab-icon" data-tab="comp4"><i class="fas fa-box-open"></i> Comp 4</div>
+</div>
+
+<div class="exercise-container" id="mainContainer"></div>
+<div style="height: 80px;"></div>
+
+<script>
+    // ======================== COMPLETE VOCABULARY DATA (NEW SET) ========================
+    const vocabData = {
+        "manuscript": { vi: "bản viết tay", ipa: "/ˈmænjuskrɪpt/", synonyms: "handwritten document, script, scroll" },
+        "controversial": { vi: "gây tranh cãi", ipa: "/ˌkɒntrəˈvɜːʃl/", synonyms: "contentious, disputed, debatable" },
+        "controversy": { vi: "sự gây tranh cãi", ipa: "/ˈkɒntrəvɜːsi/", synonyms: "disagreement, dispute, debate" },
+        "possession": { vi: "sự chiếm hữu", ipa: "/pəˈzeʃn/", synonyms: "ownership, custody, control" },
+        "possess": { vi: "sở hữu, có", ipa: "/pəˈzes/", synonyms: "own, hold, have" },
+        "esoteric": { vi: "thâm thuý, bí truyền", ipa: "/ˌiːsəˈterɪk/", synonyms: "obscure, arcane, recondite" },
+        "amateur": { vi: "nghiệp dư, không chuyên", ipa: "/ˈæmətər/", synonyms: "nonprofessional, novice, layperson" },
+        "determined": { vi: "kiên quyết, cương quyết", ipa: "/dɪˈtɜːmɪnd/", synonyms: "resolute, persistent, steadfast" },
+        "mystery": { vi: "bí ẩn, điều huyền bí", ipa: "/ˈmɪstri/", synonyms: "enigma, puzzle, riddle" },
+        "secondhand": { vi: "đã qua sử dụng, gián tiếp", ipa: "/ˈsekəndhænd/", synonyms: "used, pre-owned, indirect" },
+        "weird": { vi: "kỳ lạ, khác thường", ipa: "/wɪəd/", synonyms: "strange, bizarre, odd" },
+        "accompany": { vi: "đi cùng, kèm theo", ipa: "/əˈkʌmpəni/", synonyms: "escort, attend, follow" },
+        "microscope": { vi: "kính hiển vi", ipa: "/ˈmaɪkrəskəʊp/", synonyms: "magnifying instrument, lens" },
+        "medieval": { vi: "thời trung cổ", ipa: "/ˌmediˈiːvl/", synonyms: "middle ages, gothic, ancient" },
+        "monk": { vi: "nhà sư, tu sĩ", ipa: "/mʌŋk/", synonyms: "friar, religious ascetic" },
+        "cells": { vi: "tế bào", ipa: "/selz/", synonyms: "biological units, compartments" },
+        "sensation": { vi: "cảm giác, sự xôn xao", ipa: "/senˈseɪʃn/", synonyms: "feeling, perception, stir" },
+        "interpretation": { vi: "sự giải thích, diễn giải", ipa: "/ɪnˌtɜːprəˈteɪʃn/", synonyms: "explanation, analysis, rendition" },
+        "assemble": { vi: "lắp ráp, tập hợp", ipa: "/əˈsembl/", synonyms: "gather, put together, collect" },
+        "underlying": { vi: "nền tảng, cơ bản", ipa: "/ˌʌndəˈlaɪɪŋ/", synonyms: "fundamental, basic, root" },
+        "precise": { vi: "chính xác, rõ ràng", ipa: "/prɪˈsaɪs/", synonyms: "exact, accurate, specific" },
+        "distinct": { vi: "khác biệt, rõ rệt", ipa: "/dɪˈstɪŋkt/", synonyms: "different, separate, clear" },
+        "conceal": { vi: "che giấu", ipa: "/kənˈsiːl/", synonyms: "hide, mask, obscure" },
+        "devise": { vi: "nghĩ ra, sáng chế", ipa: "/dɪˈvaɪz/", synonyms: "invent, formulate, design" },
+        "hypothesis": { vi: "giả thuyết", ipa: "/haɪˈpɒθəsɪs/", synonyms: "theory, supposition, assumption" },
+        "suspect": { vi: "nghi ngờ", ipa: "/səˈspekt/", synonyms: "distrust, doubt, believe guilty" },
+        "uncover": { vi: "khám phá, lật tẩy", ipa: "/ʌnˈkʌvər/", synonyms: "reveal, disclose, expose" },
+        "clue": { vi: "manh mối, dấu vết", ipa: "/kluː/", synonyms: "hint, evidence, sign" },
+        "genuine": { vi: "xác thực, chân thật", ipa: "/ˈdʒenjuɪn/", synonyms: "authentic, real, true" },
+        "consistent": { vi: "nhất quán, kiên định", ipa: "/kənˈsɪstənt/", synonyms: "steady, constant, uniform" },
+        "hoax": { vi: "trò lừa bịp", ipa: "/həʊks/", synonyms: "fraud, trick, deception" },
+        "decipherable": { vi: "có thể giải mã", ipa: "/dɪˈsaɪfərəbl/", synonyms: "readable, interpretable, understandable" },
+        "derive": { vi: "bắt nguồn, thu được", ipa: "/dɪˈraɪv/", synonyms: "obtain, originate, stem" },
+        "intellectual": { vi: "trí tuệ, người trí thức", ipa: "/ˌɪntəˈlektʃuəl/", synonyms: "scholarly, academic, cerebral" },
+        "flaw": { vi: "khiếm khuyết, sai sót", ipa: "/flɔː/", synonyms: "defect, imperfection, fault" },
+        "sane": { vi: "lành mạnh, tỉnh táo", ipa: "/seɪn/", synonyms: "rational, sound-minded, sensible" }
+    };
+
+    // Helper functions
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function playSound(correct) {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.type = 'sine';
+        const now = audioCtx.currentTime;
+        if (correct) {
+            osc.frequency.value = 880;
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+            osc.start();
+            osc.stop(now + 0.3);
+        } else {
+            osc.frequency.value = 440;
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+            osc.start();
+            osc.stop(now + 0.4);
+        }
+        setTimeout(() => audioCtx.close(), 500);
+    }
+
+    // ===================== 1) MCQ DEFINITIONS (12 questions) =====================
+    const defQuestionsRaw = [
+        { word: "manuscript", correct: "A handwritten document or text", distract: ["printed book", "digital file", "audio recording"] },
+        { word: "controversial", correct: "Causing public disagreement or debate", distract: ["universally accepted", "boring", "insignificant"] },
+        { word: "esoteric", correct: "Intended for or understood by a small group", distract: ["common knowledge", "mainstream", "popular"] },
+        { word: "amateur", correct: "Non-professional or inexperienced", distract: ["expert", "professional", "specialist"] },
+        { word: "determined", correct: "Having a strong resolve and persistence", distract: ["hesitant", "weak-willed", "indecisive"] },
+        { word: "accompany", correct: "To go along with or escort", distract: ["abandon", "ignore", "separate"] },
+        { word: "underlying", correct: "Fundamental, basic, or hidden beneath", distract: ["superficial", "irrelevant", "secondary"] },
+        { word: "precise", correct: "Exact and accurate", distract: ["vague", "approximate", "careless"] },
+        { word: "conceal", correct: "To hide or keep secret", distract: ["reveal", "expose", "display"] },
+        { word: "genuine", correct: "Authentic and real", distract: ["fake", "artificial", "counterfeit"] },
+        { word: "hoax", correct: "A deceptive trick or fraud", distract: ["truth", "honesty", "fact"] },
+        { word: "sane", correct: "Mentally sound and rational", distract: ["insane", "crazy", "unstable"] }
+    ];
+
+    function buildMCQDefinitions() {
+        let html = `<div class="quiz-grid"><div class="score-badge"><i class="fas fa-graduation-cap"></i> Definition Quiz (12 items)</div>`;
+        defQuestionsRaw.forEach((q, idx) => {
+            let opts = [q.correct, ...q.distract].sort(() => Math.random() - 0.5);
+            html += `<div class="mcq-card" data-word="${q.word}" data-correct="${q.correct}">
+                        <div class="question-text">❓ What does "<strong>${q.word}</strong>" mean?</div>
+                        <div class="options" id="defOpts-${idx}">${opts.map(opt => `<div class="opt-btn" data-opt="${opt}">${opt}</div>`).join('')}</div>
+                        <div class="feedback-area" id="defFb-${idx}" style="display:none;"></div>
+                    </div>`;
+        });
+        html += `</div>`;
+        return html;
+    }
+
+    function attachDefEvents() {
+        document.querySelectorAll('.mcq-card').forEach((card, idx) => {
+            const correctAns = card.dataset.correct;
+            const word = card.dataset.word;
+            const btns = card.querySelectorAll('.opt-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('selected')) return;
+                    btns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    const isCorrect = (btn.dataset.opt === correctAns);
+                    playSound(isCorrect);
+                    const fb = document.getElementById(`defFb-${idx}`);
+                    const info = vocabData[word];
+                    fb.style.display = "block";
+                    if (isCorrect) {
+                        fb.className = "feedback-area correct-feedback";
+                        fb.innerHTML = `✅ Correct!<br>📖 ${correctAns}<br>🇻🇳 ${info.vi} &nbsp;🔈 ${info.ipa}<br>🔁 Synonyms: ${info.synonyms}`;
+                    } else {
+                        fb.className = "feedback-area wrong-feedback";
+                        fb.innerHTML = `❌ Correct: "${correctAns}"<br>🇻🇳 ${info.vi} &nbsp;🔈 ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    }
+                });
+            });
+        });
+    }
+
+    // ===================== 2) MCQ CLOZE (10 sentences) =====================
+    const clozeItems = [
+        { text: "The __________ manuscript from the 12th century was carefully preserved in the monastery library.", correct: "medieval", options: ["modern", "medieval", "ancient", "digital"] },
+        { text: "Scientists use a powerful __________ to observe cellular structures.", correct: "microscope", options: ["telescope", "microscope", "spectrometer", "periscope"] },
+        { text: "The theory remains highly __________ among academics.", correct: "controversial", options: ["controversial", "undisputed", "settled", "accepted"] },
+        { text: "After months of training, the __________ painter finally produced a masterpiece.", correct: "amateur", options: ["amateur", "professional", "expert", "master"] },
+        { text: "The detective managed to __________ the hidden truth behind the old case.", correct: "uncover", options: ["conceal", "uncover", "ignore", "destroy"] },
+        { text: "His explanation was __________ and easy to follow.", correct: "precise", options: ["vague", "precise", "confusing", "ambiguous"] },
+        { text: "The __________ behind the strange phenomenon remained unsolved for decades.", correct: "mystery", options: ["mystery", "fact", "certainty", "clarity"] },
+        { text: "Every scientific __________ must be testable and falsifiable.", correct: "hypothesis", options: ["guess", "hypothesis", "belief", "dogma"] },
+        { text: "The two species are genetically __________ from each other.", correct: "distinct", options: ["similar", "distinct", "identical", "related"] },
+        { text: "Archaeologists __________ a set of ancient tools near the riverbank.", correct: "uncovered", options: ["buried", "uncovered", "ignored", "concealed"] }
+    ];
+
+    function buildMCQCloze() {
+        let html = `<div><div class="score-badge"><i class="fas fa-edit"></i> Multiple-choice Cloze (Academic)</div>`;
+        clozeItems.forEach((item, idx) => {
+            let optsShuff = shuffleArray([...item.options]);
+            html += `<div class="cloze-item" data-correct="${item.correct}" data-idx="${idx}">
+                        <div class="cloze-sentence">${idx+1}. ${item.text.replace("__________", "___________")}</div>
+                        <div class="cloze-options" id="clozeOpts-${idx}">${optsShuff.map(opt => `<div class="opt-btn" data-choice="${opt}">${opt}</div>`).join('')}</div>
+                        <div class="feedback-area" id="clozeFb-${idx}" style="display:none;"></div>
+                    </div>`;
+        });
+        html += `</div>`;
+        return html;
+    }
+
+    function attachClozeEvents() {
+        document.querySelectorAll('.cloze-item').forEach(item => {
+            const correct = item.dataset.correct;
+            const idx = item.dataset.idx;
+            const btns = item.querySelectorAll('.opt-btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (btn.classList.contains('selected')) return;
+                    btns.forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    const isCor = (btn.dataset.choice === correct);
+                    playSound(isCor);
+                    const fb = document.getElementById(`clozeFb-${idx}`);
+                    const info = vocabData[correct];
+                    fb.style.display = "block";
+                    if (isCor) {
+                        fb.className = "feedback-area correct-feedback";
+                        fb.innerHTML = `✅ Correct! "${correct}" fits perfectly.<br>🇻🇳 ${info.vi} | IPA: ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    } else {
+                        fb.className = "feedback-area wrong-feedback";
+                        fb.innerHTML = `❌ The correct word is "${correct}".<br>🇻🇳 ${info.vi} | IPA: ${info.ipa}<br>🔁 ${info.synonyms}`;
+                    }
+                });
+            });
+        });
+    }
+
+    // ===================== 3) MATCHING (10 words) =====================
+    const matchingRaw = [
+        { word: "possess", def: "To have or own something as a property" },
+        { word: "esoteric", def: "Understood only by a small group of specialists" },
+        { word: "assemble", def: "To fit together components or gather people" },
+        { word: "conceal", def: "To keep something hidden or secret" },
+        { word: "consistent", def: "Acting or done in the same way over time" },
+        { word: "decipherable", def: "Capable of being interpreted or decoded" },
+        { word: "intellectual", def: "Relating to the ability to think and reason" },
+        { word: "flaw", def: "An imperfection or defect in something" },
+        { word: "sensation", def: "A widespread feeling of excitement or interest" },
+        { word: "derive", def: "To obtain something from a specific source" }
+    ];
+
+    function buildMatching() {
+        const shuffledPairs = shuffleArray([...matchingRaw]);
+        const wordBankOrder = shuffleArray(shuffledPairs.map(p => p.word));
+        let wordBankHtml = `<div class="sticky-wordbank" id="matchingWordBank">${wordBankOrder.map(w => `<div class="drag-word" draggable="true" data-word="${w}">${w}</div>`).join('')}</div>`;
+        let questionsHtml = `<div><div class="score-badge"><i class="fas fa-handshake"></i> Drag the correct term</div>`;
+        shuffledPairs.forEach((pair, idx) => {
+            questionsHtml += `<div class="match-row" data-expected="${pair.word}" data-matched="false">
+                                <div class="def-text">📌 ${pair.def}</div>
+                                <div class="drop-zone" data-expected="${pair.word}">⬅️ Drop word here</div>
+                              </div>`;
+        });
+        questionsHtml += `</div>`;
+        return { wordBankHtml, questionsHtml };
+    }
+
+    function initMatching() {
+        const bank = document.querySelector('#matchingWordBank');
+        if (!bank) return;
+        const draggables = bank.querySelectorAll('.drag-word');
+        const dropZones = document.querySelectorAll('.match-row .drop-zone');
+        function dragStart(e) { e.dataTransfer.setData("text/plain", e.target.dataset.word); e.target.classList.add('dragging'); }
+        function dragEnd(e) { e.target.classList.remove('dragging'); }
+        draggables.forEach(d => { d.addEventListener('dragstart', dragStart); d.addEventListener('dragend', dragEnd); });
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', e => e.preventDefault());
+            zone.addEventListener('drop', e => {
+                e.preventDefault();
+                const dragged = e.dataTransfer.getData("text/plain");
+                const expected = zone.dataset.expected;
+                const row = zone.closest('.match-row');
+                if (row.dataset.matched === "true") { playSound(false); return; }
+                if (dragged === expected) {
+                    playSound(true);
+                    zone.innerHTML = `<i class="fas fa-check-circle"></i> ${dragged} ✔️`;
+                    zone.classList.add('correct-dropped');
+                    row.dataset.matched = "true";
+                    const source = document.querySelector(`#matchingWordBank .drag-word[data-word="${dragged}"]`);
+                    if (source) source.style.display = 'none';
+                    const info = vocabData[dragged];
+                    if (info) {
+                        const expl = document.createElement('div');
+                        expl.className = "explain-mini";
+                        expl.innerHTML = `✨ ${info.vi} | ${info.ipa} | 🔁 ${info.synonyms}`;
+                        row.appendChild(expl);
+                    }
+                } else { playSound(false); zone.style.backgroundColor = "#ffe0db"; setTimeout(() => zone.style.backgroundColor = "", 400); }
+            });
+        });
+    }
+
+    // ===================== 4) COMPLETION SETS (4 sets, each 10 words, covering all target vocabulary) =====================
+    const completionSetsData = [
+        { // Set 1: discovery, truth, and science
+            words: ["manuscript", "controversy", "microscope", "cells", "hypothesis", "clue", "genuine", "flaw", "sane", "derive"],
+            sentences: [
+                "The ancient __________ was written by a medieval monk in delicate calligraphy.",
+                "The new policy sparked intense __________ among environmental groups.",
+                "Using an electron __________, researchers observed the structure of viruses.",
+                "All living organisms are composed of tiny __________ that perform vital functions.",
+                "The researcher proposed a bold __________ to explain the unusual data.",
+                "Detectives found a vital __________ hidden beneath the carpet.",
+                "The painting was confirmed to be __________ after extensive authentication.",
+                "Every argument has a logical __________ that weakens its validity.",
+                "Despite the stress, she remained __________ and made rational decisions.",
+                "Many English words __________ from Latin and Greek roots."
+            ],
+            translations: [
+                "Bản viết tay cổ được viết bởi một nhà sư thời trung cổ với nét chữ tinh tế.",
+                "Chính sách mới đã gây ra tranh cãi gay gắt giữa các nhóm môi trường.",
+                "Sử dụng kính hiển vi điện tử, các nhà nghiên cứu đã quan sát cấu trúc của virus.",
+                "Tất cả các sinh vật sống được cấu tạo từ các tế bào nhỏ thực hiện các chức năng quan trọng.",
+                "Nhà nghiên cứu đề xuất một giả thuyết táo bạo để giải thích dữ liệu bất thường.",
+                "Các thám tử đã tìm thấy một manh mối quan trọng ẩn dưới tấm thảm.",
+                "Bức tranh được xác nhận là xác thực sau khi kiểm tra chuyên sâu.",
+                "Mọi lập luận đều có một khiếm khuyết logic làm suy yếu tính hợp lệ của nó.",
+                "Bất chấp căng thẳng, cô ấy vẫn tỉnh táo và đưa ra quyết định hợp lý.",
+                "Nhiều từ tiếng Anh bắt nguồn từ gốc Latin và Hy Lạp."
+            ]
+        },
+        { // Set 2: perception, assembly, and traits
+            words: ["possess", "esoteric", "amateur", "mystery", "weird", "accompany", "medieval", "monk", "sensation", "interpretation"],
+            sentences: [
+                "To succeed, one must __________ strong analytical skills and resilience.",
+                "The professor's lectures were so __________ that only a few students could follow.",
+                "The __________ photographer captured a stunning image of the lunar eclipse.",
+                "The disappearance of the ship remains an unsolved __________ to this day.",
+                "His behavior was __________ and completely out of character.",
+                "A detailed guide will __________ the exhibition, explaining each artifact.",
+                "The __________ castle still stands on the hill overlooking the town.",
+                "The __________ spent years copying scriptures in the dimly lit scriptorium.",
+                "The news of the discovery caused a global __________ in the scientific community.",
+                "Her __________ of the poem differed significantly from the author's intent."
+            ],
+            translations: [
+                "Để thành công, người ta phải sở hữu kỹ năng phân tích mạnh mẽ và khả năng phục hồi.",
+                "Bài giảng của giáo sư quá thâm thuý đến nỗi chỉ có một số ít sinh viên có thể theo kịp.",
+                "Nhiếp ảnh gia nghiệp dư đã chụp được một bức ảnh tuyệt đẹp về nguyệt thực.",
+                "Sự biến mất của con tàu vẫn là một bí ẩn chưa được giải đáp cho đến ngày nay.",
+                "Hành vi của anh ấy thật kỳ lạ và hoàn toàn trái với tính cách.",
+                "Một hướng dẫn chi tiết sẽ đi kèm với triển lãm, giải thích từng hiện vật.",
+                "Lâu đài thời trung cổ vẫn sừng sững trên đồi nhìn ra thị trấn.",
+                "Nhà sư đã dành nhiều năm sao chép thánh thư trong phòng viết mờ tối.",
+                "Tin tức về khám phá đã gây ra một cơn sốt toàn cầu trong cộng đồng khoa học.",
+                "Cách giải thích của cô ấy về bài thơ khác biệt đáng kể so với ý đồ của tác giả."
+            ]
+        },
+        { // Set 3: precision, truth, and reasoning
+            words: ["secondhand", "determined", "underlying", "precise", "distinct", "conceal", "devise", "suspect", "uncover", "hoax"],
+            sentences: [
+                "She bought a __________ textbook to save money for her studies.",
+                "The climbers were __________ to reach the summit despite the storm.",
+                "The __________ cause of the disease was a genetic mutation.",
+                "The architect provided __________ measurements for the new bridge.",
+                "Each species has __________ characteristics that set it apart.",
+                "The spy tried to __________ the documents inside a false panel.",
+                "Engineers had to __________ a creative solution to the water shortage.",
+                "Police began to __________ the accountant of embezzlement.",
+                "The journalist worked tirelessly to __________ corruption in the government.",
+                "The supposed alien artifact turned out to be an elaborate __________."
+            ],
+            translations: [
+                "Cô ấy đã mua một cuốn sách giáo khoa đã qua sử dụng để tiết kiệm tiền cho việc học.",
+                "Những người leo núi kiên quyết lên đến đỉnh bất chấp cơn bão.",
+                "Nguyên nhân cơ bản của căn bệnh là một đột biến gen.",
+                "Kiến trúc sư đã cung cấp các số đo chính xác cho cây cầu mới.",
+                "Mỗi loài có những đặc điểm riêng biệt giúp phân biệt nó.",
+                "Điệp viên đã cố gắng che giấu các tài liệu bên trong một tấm giả.",
+                "Các kỹ sư phải nghĩ ra một giải pháp sáng tạo cho tình trạng thiếu nước.",
+                "Cảnh sát bắt đầu nghi ngờ kế toán viên tham ô.",
+                "Nhà báo đã làm việc không mệt mỏi để khám phá tham nhũng trong chính phủ.",
+                "Hiện vật ngoài hành tinh được cho là hóa ra là một trò lừa bịp tinh vi."
+            ]
+        },
+        { // Set 4: cognitive, reliability, and logic
+            words: ["consistent", "decipherable", "intellectual", "possess", "flaw", "derive", "underlying", "genuine", "sane", "clue"],
+            sentences: [
+                "Her performance remained __________ throughout the entire competition.",
+                "The ancient script was barely __________ even to experts.",
+                "The conference attracted leading __________ minds from around the world.",
+                "A leader must __________ integrity and vision.",
+                "The design had a critical __________ that caused the machine to fail.",
+                "Many modern languages __________ vocabulary from Latin.",
+                "The __________ problem was a lack of communication between departments.",
+                "The antique vase was confirmed to be __________, not a replica.",
+                "Only a __________ person could endure such stress without breaking down.",
+                "The final __________ helped solve the decade-old cold case."
+            ],
+            translations: [
+                "Màn trình diễn của cô ấy vẫn nhất quán trong suốt cuộc thi.",
+                "Chữ viết cổ hầu như không thể giải mã ngay cả với các chuyên gia.",
+                "Hội nghị đã thu hút các trí thức hàng đầu từ khắp nơi trên thế giới.",
+                "Một nhà lãnh đạo phải sở hữu tính chính trực và tầm nhìn.",
+                "Thiết kế có một sai sót nghiêm trọng khiến máy bị hỏng.",
+                "Nhiều ngôn ngữ hiện đại có nguồn gốc từ vựng từ tiếng Latinh.",
+                "Vấn đề cơ bản là sự thiếu giao tiếp giữa các phòng ban.",
+                "Chiếc bình cổ được xác nhận là xác thực, không phải bản sao.",
+                "Chỉ một người tỉnh táo mới có thể chịu đựng căng thẳng như vậy mà không suy sụp.",
+                "Manh mối cuối cùng đã giúp giải quyết vụ án cũ kéo dài hàng thập kỷ."
+            ]
+        }
+    ];
+
+    function buildCompletion(setIdx) {
+        const set = completionSetsData[setIdx];
+        const pairs = set.sentences.map((sent, i) => ({ sentence: sent, correctWord: set.words[i], translation: set.translations[i] }));
+        const shuffledPairs = shuffleArray([...pairs]);
+        const shuffledBank = shuffleArray([...set.words]);
+        let wordBankHtml = `<div class="sticky-wordbank" id="compBank-${setIdx}">${shuffledBank.map(w => `<div class="drag-word" draggable="true" data-word="${w}">${w}</div>`).join('')}</div>`;
+        let scoreHtml = `<div class="score-badge" id="compScore-${setIdx}"><i class="fas fa-chart-line"></i> Score: 0 / ${set.words.length}</div>`;
+        let sentencesHtml = `<div>${scoreHtml}`;
+        shuffledPairs.forEach((pair, idx) => {
+            sentencesHtml += `<div class="completion-sentence" data-correctword="${pair.correctWord}" data-completed="false" data-translation="${pair.translation}">
+                                <div class="sentence-text">${idx+1}. ${pair.sentence.replace("__________", "___________")}</div>
+                                <div class="drop-zone" data-expected="${pair.correctWord}">⬅️ Drag correct word</div>
+                              </div>`;
+        });
+        sentencesHtml += `</div>`;
+        return { wordBankHtml, sentencesHtml, setSize: set.words.length };
+    }
+
+    function initCompletionDrag(setIdx, total) {
+        const bankDiv = document.getElementById(`compBank-${setIdx}`);
+        if (!bankDiv) return;
+        const draggables = bankDiv.querySelectorAll('.drag-word');
+        const sentences = document.querySelectorAll(`#completionArea-${setIdx} .completion-sentence`);
+        let score = 0;
+        const scoreSpan = document.getElementById(`compScore-${setIdx}`);
+        function updateScore() { if (scoreSpan) scoreSpan.innerHTML = `<i class="fas fa-chart-line"></i> Score: ${score} / ${total}`; }
+        function dragStart(e) { e.dataTransfer.setData("text/plain", e.target.dataset.word); e.target.classList.add('dragging'); }
+        function dragEnd(e) { e.target.classList.remove('dragging'); }
+        draggables.forEach(d => { d.addEventListener('dragstart', dragStart); d.addEventListener('dragend', dragEnd); });
+        sentences.forEach(sentence => {
+            const dropZone = sentence.querySelector('.drop-zone');
+            const expected = dropZone.dataset.expected;
+            dropZone.addEventListener('dragover', e => e.preventDefault());
+            dropZone.addEventListener('drop', e => {
+                e.preventDefault();
+                if (sentence.dataset.completed === "true") { playSound(false); return; }
+                const dragged = e.dataTransfer.getData("text/plain");
+                const sourceElem = bankDiv.querySelector(`.drag-word[data-word="${dragged}"]`);
+                if (!sourceElem || sourceElem.style.display === 'none') { playSound(false); return; }
+                if (dragged === expected) {
+                    playSound(true);
+                    dropZone.innerHTML = `<i class="fas fa-check-circle"></i> ${dragged} ✔️`;
+                    dropZone.classList.add('correct-dropped');
+                    sentence.dataset.completed = "true";
+                    sourceElem.style.display = 'none';
+                    score++;
+                    updateScore();
+                    const info = vocabData[dragged];
+                    const translation = sentence.dataset.translation;
+                    let explDiv = sentence.querySelector('.explain-comp');
+                    if (!explDiv) {
+                        explDiv = document.createElement('div');
+                        explDiv.className = "explain-mini explain-comp";
+                        sentence.appendChild(explDiv);
+                    }
+                    if (info) {
+                        explDiv.innerHTML = `📖 ${info.vi} | 🔈 ${info.ipa} | 🔁 ${info.synonyms}<br>🇻🇳 Dịch: ${translation}`;
+                    } else {
+                        explDiv.innerHTML = `🇻🇳 Dịch: ${translation}`;
+                    }
+                } else {
+                    playSound(false);
+                    dropZone.style.backgroundColor = "#ffddcc";
+                    setTimeout(() => dropZone.style.backgroundColor = "", 400);
+                }
+            });
+        });
+    }
+
+    // ===================== RENDER & TAB SWITCH =====================
+    const container = document.getElementById('mainContainer');
+    let currentTab = "mcqDef";
+
+    function renderAll() {
+        const comp1 = buildCompletion(0), comp2 = buildCompletion(1), comp3 = buildCompletion(2), comp4 = buildCompletion(3);
+        container.innerHTML = `
+            <div id="mcqDefPane" class="section-pane">${buildMCQDefinitions()}</div>
+            <div id="mcqClozePane" class="section-pane">${buildMCQCloze()}</div>
+            <div id="matchingPane" class="section-pane">${buildMatching().wordBankHtml + buildMatching().questionsHtml}</div>
+            <div id="comp1Pane" class="section-pane"><div id="completionArea-0">${comp1.wordBankHtml + comp1.sentencesHtml}</div></div>
+            <div id="comp2Pane" class="section-pane"><div id="completionArea-1">${comp2.wordBankHtml + comp2.sentencesHtml}</div></div>
+            <div id="comp3Pane" class="section-pane"><div id="completionArea-2">${comp3.wordBankHtml + comp3.sentencesHtml}</div></div>
+            <div id="comp4Pane" class="section-pane"><div id="completionArea-3">${comp4.wordBankHtml + comp4.sentencesHtml}</div></div>
+        `;
+        attachDefEvents();
+        attachClozeEvents();
+        initMatching();
+        initCompletionDrag(0, completionSetsData[0].words.length);
+        initCompletionDrag(1, completionSetsData[1].words.length);
+        initCompletionDrag(2, completionSetsData[2].words.length);
+        initCompletionDrag(3, completionSetsData[3].words.length);
+        showPane(currentTab);
+    }
+
+    function showPane(tabId) {
+        document.querySelectorAll('.section-pane').forEach(p => p.classList.remove('active-pane'));
+        document.getElementById(`${tabId}Pane`).classList.add('active-pane');
+        document.querySelectorAll('.tab-icon').forEach(icon => {
+            if (icon.dataset.tab === tabId) icon.classList.add('active');
+            else icon.classList.remove('active');
+        });
+        currentTab = tabId;
+    }
+
+    document.querySelectorAll('.tab-icon').forEach(icon => {
+        icon.addEventListener('click', () => showPane(icon.dataset.tab));
+    });
+    renderAll();
+</script>
+</body>
+</html>
